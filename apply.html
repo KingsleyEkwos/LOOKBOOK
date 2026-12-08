@@ -10,7 +10,15 @@
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambarino@400&f[]=boska@500&f[]=switzer@200,300,400,500,600,700,200i,300i,400i&display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=54e830f8">
+<script>
+/* Desktop is designed at 1440px wide: scale that layout to fill any large window so it stays aligned like the Figma frame */
+(function () {
+  var d = document.documentElement;
+  function fit() { var w = window.innerWidth; d.style.zoom = w >= 1180 ? (w / 1440).toFixed(4) : ''; }
+  fit(); window.addEventListener('resize', fit);
+})();
+</script>
 </head>
 <body class="fade-page">
 <header class="nav">
@@ -41,6 +49,6 @@
   </div>
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=edcc7491"></script>
 </body>
 </html>

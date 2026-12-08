@@ -10,7 +10,15 @@
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambarino@400&f[]=boska@500&f[]=switzer@200,300,400,500,600,700,200i,300i,400i&display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=54e830f8">
+<script>
+/* Desktop is designed at 1440px wide: scale that layout to fill any large window so it stays aligned like the Figma frame */
+(function () {
+  var d = document.documentElement;
+  function fit() { var w = window.innerWidth; d.style.zoom = w >= 1180 ? (w / 1440).toFixed(4) : ''; }
+  fit(); window.addEventListener('resize', fit);
+})();
+</script>
 </head>
 <body class="fade-page">
 <header class="nav">
@@ -54,7 +62,7 @@
       <a href="women.html" class="mcard mc-anya rv-left"><div class="photo"><img src="assets/img/home-anya.webp" alt="Anya Sharma" loading="lazy"></div><p class="nm">Anya<br>Sharma</p></a>
       <a href="women.html" class="mcard mc-chloe rv-right" style="--d:.1s"><div class="photo"><img src="assets/img/home-chloe.webp" alt="Chloe Dubois" loading="lazy"></div><p class="nm">Chloe<br>Dubois</p></a>
       <div class="mcard mc-wide rv-up" style="--d:.15s">
-        <div class="ethan"><p class="nm">Ethan Vance</p><p class="hint">Hover to meet Ethan</p></div>
+        <div class="ethan"><p class="nm">Ethan Vance</p></div>
         <div class="ethan-photo"><img src="assets/img/ethan-hover.webp" alt="Ethan Vance" loading="lazy"></div>
         <img class="kai" src="assets/img/home-kai.webp" alt="Kai Nakamura" loading="lazy">
         <p class="nm kai-nm">Kai<br>Nakamura</p>
@@ -107,6 +115,6 @@
   </div>
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=edcc7491"></script>
 </body>
 </html>

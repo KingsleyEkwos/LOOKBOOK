@@ -190,9 +190,10 @@ input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.2); }
 .mc-wide { grid-column: 1 / 3; background: #fff; border-radius: 0 0 6.4px 6.4px; }
 .mc-wide .ethan { position: absolute; left: 0; top: 0; bottom: 0; width: 326px; background: var(--tan); }
 .mc-wide .ethan .nm { left: 77px; top: 72px; font-size: 30px; font-style: italic; color: #fff; }
-.mc-wide .ethan-photo { position: absolute; left: 75px; top: 133px; width: 365px; height: 415px; border-radius: 6px; overflow: hidden; z-index: 3; opacity: 0; transform: translateY(20px) scale(.96); transition: opacity .7s var(--ease), transform .7s var(--ease); box-shadow: 0 16px 40px rgba(0,0,0,.25); }
+/* Ethan: as in the Figma prototype, his photo grows out from the centre of its spot once the card is in view */
+.mc-wide .ethan-photo { position: absolute; left: 77px; top: 134px; width: 363px; height: 416px; border-radius: 6px; overflow: hidden; z-index: 3; transform: scale(0); transform-origin: 50% 50%; opacity: 0; transition: transform 1.1s cubic-bezier(.22,1,.36,1) 1.15s, opacity .5s ease 1.15s; }
 .mc-wide .ethan-photo img { width: 100%; height: 100%; object-fit: cover; }
-.mc-wide .ethan:hover + .ethan-photo, .mc-wide .ethan-photo:hover, .mc-wide.show-ethan .ethan-photo { opacity: 1; transform: none; }
+.mc-wide.in .ethan-photo { transform: scale(1); opacity: 1; }
 .mc-wide .kai { position: absolute; left: 41.1%; bottom: -110px; width: 619px; height: 932px; object-fit: cover; }
 .mc-wide .kai-nm { left: 78.8%; top: 66px; font-weight: 200; font-style: italic; color: #000; }
 .hint { position: absolute; left: 77px; bottom: 40px; font-size: 13px; color: rgba(255,255,255,.75); letter-spacing: .04em; }
@@ -221,7 +222,9 @@ input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.2); }
 .mc .ph img.flip { transform: scaleX(-1); }
 .mc:hover .ph img { transform: scale(1.04); }
 .mc:hover .ph img.flip { transform: scaleX(-1) scale(1.04); }
-.mc .stats { position: absolute; left: 50%; top: 50%; width: 87.6%; height: 92%; transform: translate(-160%, -50%); background: rgba(255,255,255,.16); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 4px; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 15px; text-shadow: 0 1px 6px rgba(0,0,0,.35); transition: transform .8s var(--ease); }
+.mc .stats { position: absolute; left: 50%; top: 50%; width: 87.6%; height: 93%; transform: translate(-160%, -50%); background: rgba(40,30,24,.10); backdrop-filter: blur(4px) saturate(.92); -webkit-backdrop-filter: blur(4px) saturate(.92); border: 1px solid rgba(255,255,255,.78); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font-size: 15px; font-weight: 400; letter-spacing: .01em; text-shadow: 0 1px 2px rgba(0,0,0,.18); transition: transform .9s var(--ease); z-index: 2; }
+.mc .ph:has(.stats)::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.22); opacity: 0; transition: opacity .9s var(--ease); pointer-events: none; z-index: 1; }
+.mc:hover .ph:has(.stats)::after, .mc:focus-within .ph:has(.stats)::after { opacity: 1; }
 .mc:hover .stats, .mc:focus-within .stats { transform: translate(-50%, -50%); }
 .mc .name { font-size: 15px; color: #000; display: flex; justify-content: space-between; align-items: center; }
 .mc .name .view { font-size: 12px; color: var(--brown-6); opacity: 0; transform: translateX(-6px); transition: opacity .4s, transform .4s var(--ease); }
@@ -289,9 +292,9 @@ input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.2); }
 .pview { position: absolute; inset: 0; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .6s var(--ease), transform .6s var(--ease), visibility .6s; }
 .pview.on { opacity: 1; visibility: visible; transform: none; }
 .slider { position: relative; width: 486px; height: 518px; margin: 0 auto; }
-.slides { position: relative; width: 100%; height: 100%; border-radius: 15px; overflow: hidden; }
-.slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity .9s var(--ease), transform 1.4s var(--ease); }
-.slides img.on { opacity: 1; transform: none; }
+.slides { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 15px; }
+.track { display: flex; gap: 18px; height: 100%; transition: transform .9s cubic-bezier(.65,0,.35,1); will-change: transform; }
+.track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; border-radius: 15px; }
 .arrow { position: absolute; top: 50%; width: 61px; height: 50px; margin-top: -25px; transition: opacity .4s, transform .4s var(--ease); }
 .arrow img { width: 61px; height: 50px; }
 .arrow.prev { left: -240px; } .arrow.prev img { transform: scaleX(-1); }
@@ -319,19 +322,15 @@ input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.2); }
 .pstats span { color: var(--grey); margin-right: 10px; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1280px) {
-  .hero h1 { font-size: 80px; }
-  .hero-main { grid-template-columns: 360px 1fr; column-gap: 60px; }
-  .hero-video { width: 360px; height: 270px; }
-  .about .img-right { width: 40%; }
-  .about .img-left { width: 30%; }
-  .about h2 { left: 36%; }
-  .mc-wide .ethan { width: 26%; }
-  .mc-wide .kai { width: 50%; left: 36%; }
-  .arrow.prev { left: -150px; } .arrow.next { right: -150px; }
+/* Desktop: the page is laid out at 1440 and scaled to the window (see head script) */
+@media (min-width: 1180px) {
+  :root { --pad: 100px; }
+  .become .txt { padding-left: 118px; padding-right: 118px; }
+  .closing .word { font-size: 204.95px; }
+  .emails { gap: 400px; }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1179px) {
   .nav { height: 70px; }
   .menu-btn { display: block; z-index: 2; }
   .nav-links { position: fixed; top: 70px; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px var(--pad) 30px; background: var(--brown-9); transform: translateY(-12px); opacity: 0; visibility: hidden; transition: opacity .4s var(--ease), transform .4s var(--ease), visibility .4s; box-shadow: 0 20px 30px rgba(0,0,0,.2); }
@@ -372,7 +371,7 @@ input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.2); }
   .become .pic { min-height: 0; aspect-ratio: 4 / 4; }
   .become h2 { font-size: clamp(60px, 11vw, 100px); }
 
-  .closing { height: auto; aspect-ratio: 1440 / 512; min-height: 340px; }
+  .closing { width: 100%; height: auto; aspect-ratio: 1440 / 512; min-height: 340px; }
   .closing .word { font-size: 14.2vw; }
   .closing .model { width: 25vw; min-width: 200px; height: 100%; }
 
@@ -461,5 +460,5 @@ input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.2); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-  .rv, .rv-left, .rv-right, .rv-up { opacity: 1; transform: none; }
+  .rv, .rv-left, .rv-right, .rv-up, .mc-wide .ethan-photo { opacity: 1; transform: none; }
 }
