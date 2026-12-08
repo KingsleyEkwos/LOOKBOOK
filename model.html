@@ -11,6 +11,14 @@
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambarino@400&f[]=boska@500&f[]=switzer@200,300,400,500,600,700,200i,300i,400i&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
+<script>
+/* Desktop is designed at 1440px wide: scale that layout to fill any large window so it stays aligned like the Figma frame */
+(function () {
+  var d = document.documentElement;
+  function fit() { var w = window.innerWidth; d.style.zoom = w >= 1180 ? (w / 1440).toFixed(4) : ''; }
+  fit(); window.addEventListener('resize', fit);
+})();
+</script>
 </head>
 <body class="fade-page">
 <main class="profile"><div class="wrap">
@@ -26,7 +34,7 @@
   <div class="pstage">
     <section class="pview" data-name="portfolio">
       <div class="slider">
-        <div class="slides"><img src="assets/img/mb-p1.webp" alt="Melbury Badejo, photo 1"><img src="assets/img/mb-p2.webp" alt="Melbury Badejo, photo 2" loading="lazy"><img src="assets/img/mb-p3.webp" alt="Melbury Badejo, photo 3" loading="lazy"><img src="assets/img/mb-p4.webp" alt="Melbury Badejo, photo 4" loading="lazy"><img src="assets/img/mb-p5.webp" alt="Melbury Badejo, photo 5" loading="lazy"><img src="assets/img/mb-p6.webp" alt="Melbury Badejo, photo 6" loading="lazy"></div>
+        <div class="slides"><div class="track"><img src="assets/img/mb-p1.webp" alt="Melbury Badejo, photo 1"><img src="assets/img/mb-p2.webp" alt="Melbury Badejo, photo 2" loading="lazy"><img src="assets/img/mb-p3.webp" alt="Melbury Badejo, photo 3" loading="lazy"><img src="assets/img/mb-p4.webp" alt="Melbury Badejo, photo 4" loading="lazy"><img src="assets/img/mb-p5.webp" alt="Melbury Badejo, photo 5" loading="lazy"><img src="assets/img/mb-p6.webp" alt="Melbury Badejo, photo 6" loading="lazy"></div></div>
         <button class="arrow prev" aria-label="Previous photo"><img src="assets/img/arrow-right.svg" alt=""></button>
         <button class="arrow next" aria-label="Next photo"><img src="assets/img/arrow-right.svg" alt=""></button>
         <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>

@@ -145,13 +145,14 @@
     };
     tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.view)));
 
-    const slides = $$('.slides img', prof);
+    const slides = $$('.track img', prof);
+    const track = $('.track', prof);
     const dots = $$('.dots i', prof);
     const prev = $('.arrow.prev', prof), next = $('.arrow.next', prof);
     let i = 0;
     const go = (n) => {
       i = Math.max(0, Math.min(slides.length - 1, n));
-      slides.forEach((s, k) => s.classList.toggle('on', k === i));
+      track.style.transform = `translateX(calc(${-i} * (100% + 18px)))`;
       dots.forEach((d, k) => d.classList.toggle('on', k === i));
       prev.disabled = i === 0; next.disabled = i === slides.length - 1;
     };
