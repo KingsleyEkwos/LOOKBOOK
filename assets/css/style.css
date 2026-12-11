@@ -294,7 +294,8 @@ input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.2); }
 .slider { position: relative; width: 486px; height: 518px; margin: 0 auto; }
 .slides { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 15px; }
 .track { display: flex; gap: 18px; height: 100%; transition: transform .9s cubic-bezier(.65,0,.35,1); will-change: transform; }
-.track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; border-radius: 15px; }
+.track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 15px; }
+.arrow:focus:not(:focus-visible) { outline: none; }
 .arrow { position: absolute; top: 50%; width: 61px; height: 50px; margin-top: -25px; transition: opacity .4s, transform .4s var(--ease); }
 .arrow img { width: 61px; height: 50px; }
 .arrow.prev { left: -240px; } .arrow.prev img { transform: scaleX(-1); }
@@ -306,11 +307,11 @@ input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.2); }
 .dots i.on { background: var(--brown-6); width: 18px; border-radius: 3px; }
 .gallery { display: grid; grid-template-columns: repeat(3, 200px); gap: 40px 37px; justify-content: center; padding-top: 62px; }
 .gallery button { width: 200px; height: 213px; border-radius: 6.2px; overflow: hidden; }
-.gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.gallery img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: transform 1s var(--ease); }
 .gallery button:hover img { transform: scale(1.06); }
 .social { display: grid; grid-template-columns: 486px 486px; justify-content: center; height: 518px; }
 .social .left { border-radius: 15px 0 0 15px; overflow: hidden; }
-.social .left img { width: 100%; height: 100%; object-fit: cover; }
+.social .left img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 .social .right { background: var(--tan); border-radius: 0 15px 15px 0; color: #fff; display: flex; flex-direction: column; align-items: center; padding-top: 104px; }
 .social .right h3 { font-size: 20px; font-weight: 600; }
 .social .right ul { list-style: none; padding: 0; margin: 110px 0 0; display: flex; flex-direction: column; gap: 44px; }
